@@ -1,0 +1,21 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+
+# Secrets — Tessitura credentials live in wp-config.php constants, never in the repo
+# (see SPEC.md §4.2)
+*.env
+.env
+wp-config.php
+
+# PHP tooling (if ever added later; no build step ships in the deploy path)
+/vendor/
+composer.lock
+
+# Node is NOT part of the deploy path (SPEC.md C3). If a dev-only tool ever needs it,
+# it must never end up in a release build.
+/node_modules/
