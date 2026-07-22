@@ -243,8 +243,8 @@ hall-ticketing/
 
 | Question | Answer | Source |
 |---|---|---|
-| Auth scheme (Basic? user:group:location format?) | _TBD_ | |
-| Base URL for test / prod | _TBD_ | box office / Tessitura rep |
+| Auth scheme (Basic? user:group:location format?) | Four connection values confirmed: **User ID, Password (plain, not encrypted), User Group ID, Machine Name**. Exact on-the-wire header format still _TBD_ — comes with the OpenAPI spec, do not guess. | Tessitura security-config guidance → `docs/tessitura/security-configuration.md` |
+| Base URL for test / prod | _TBD_ — box office looks it up in the Tessitura **Self-Service Tool → URL Endpoints** page (one for test, one for prod). | Self-Service Tool |
 | Session create endpoint + key lifetime | _TBD_ | |
 | Production seasons endpoint | _TBD_ | |
 | Performance search / list endpoint | _TBD_ | |
@@ -560,8 +560,13 @@ Run the relevant rows before saying something is done.
 
 ## 13. Open questions
 
-1. **Tessitura REST API licensing** — included in our agreement, or an add-on cost?
+1. ~~**Tessitura REST API licensing** — included in our agreement, or an add-on cost?~~
+   **Answered (2026-07-22):** included for all members, no add-on cost (Tessitura Network).
 2. **Test environment** — does one exist, and can we get API access to it?
+   Path is known: Tessitura recommends configuring the API user in **production
+   first**, then a **live-to-test copy** to bring it into test, and developing
+   against test. Still need the test base URL and confirmation the copy is done.
+   See `docs/tessitura/security-configuration.md`.
 3. **Guided tour days** — Mon/Wed or Mon/Fri? (Doesn't affect the code, which reads
    actual performances, but affects marketing copy.)
 4. **Real prices** for combos, tours, memberships, and the transaction fee.

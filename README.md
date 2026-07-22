@@ -17,8 +17,13 @@ A single admin switch can send every product type back to TNEW deep links.
 
 Per SPEC.md §11, nothing gets built until these are done:
 
-- [ ] Confirm Tessitura REST API licensing.
-- [ ] Obtain a dedicated API user with cart/checkout permissions.
+- [x] Confirm Tessitura REST API licensing. **Confirmed by Tessitura Network:
+      included for all members, no add-on cost.**
+- [x] Document how to stand up the dedicated API user →
+      [`docs/tessitura/security-configuration.md`](docs/tessitura/security-configuration.md).
+- [ ] Box office runs that setup and hands over the API user credentials
+      (User ID, Password, User Group ID, Machine Name) + the REST base URL from
+      the Tessitura Self-Service Tool.
 - [ ] Obtain the test-environment base URL.
 - [ ] Download the OpenAPI spec + Postman collections into
       [`docs/tessitura/`](docs/tessitura/).
